@@ -4,6 +4,31 @@ button.normal {
 	margin-bottom: 0;
 }
 
+/* link buttons: the base ::before uses content:url(), which always renders
+   the icon at its 24px file size regardless of width/height. Draw it as a
+   background at 18px instead, sized to match the label's cap height, and
+   space it from the label. */
+button.normal.link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+button.normal.link::before,
+button.normal.dark.link::before {
+	content: "";
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	margin-left: 0;
+	/* the icon files are named backwards: -white.png is the black icon */
+	background: url(/oreui/res/external-link-white.png) center / 18px 18px no-repeat;
+	image-rendering: pixelated;
+}
+button.normal.dark.link::before {
+	background-image: url(/oreui/res/external-link-dark.png);
+}
+
 /* ---------- pixelated stepped-corner mask (fixed px, so it doesn't eat
    proportionally more of small elements than large ones) ---------- */
 
