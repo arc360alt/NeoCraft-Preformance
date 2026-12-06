@@ -13,9 +13,8 @@ export interface DownloadCategory {
 	versions: DownloadVersion[];
 }
 
+// The banner always shows the newest news article; this only toggles it.
 export interface DownloadsBanner {
-	message: string;
-	link: string;
 	active: boolean;
 }
 

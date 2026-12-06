@@ -79,5 +79,14 @@
     "tagColor": "blue",
     "summary": "NeoCraft now supports the latest 26.3 release.",
     "body": "We are excited to announce that NeoCraft now has full support for the latest 26.3 release. This update includes several performance improvements and bug fixes to enhance your gaming experience."
+  },
+    {
+    "id": "26p3p5",
+    "date": "2026-12-05",
+    "title": "26.3 Patch 5 Released",
+    "tag": "Major Update",
+    "tagColor": "blue",
+    "summary": "We have released a new pach for the 26.3 version of the pack that adds LOTS of new features.",
+    "body": "We have changed the scope of this entire modpack with this new patch 5 release, instead of this just being a normal minecraft modpack, this modpack is now a Minecraft Client, with the new addition of a mod I've been working on for a while called NeoCraft Client, there are now lots of new features and stuff you can add, including new menu designs acrost the entire game, and even a modules system so you can add stuff to your HUD or change stuff about your game by flipping one swich, this mod is included in all of the newest versions of the modpacks (26.3 for Nvidium and Sodium, 26.1.2 for Vulkanmod), have fun with this new update!"
   }
 ]

@@ -11,8 +11,8 @@ import Performance from "./pages/Performance";
 import News from "./pages/News";
 import OtherProjects from "./pages/OtherProjects";
 import Launcher from "./pages/Launcher";
-import { fetchDownloads } from "./api";
-import type { DownloadsResponse } from "./types";
+import { fetchDownloads, fetchNews } from "./api";
+import type { DownloadsResponse, NewsArticle } from "./types";
 
 export type Page = "home" | "downloads" | "performance" | "news" | "projects" | "launcher";
 
@@ -45,6 +45,7 @@ function App() {
 	const [downloadsError, setDownloadsError] = useState<string | null>(null);
 	const [pendingArticleId, setPendingArticleId] = useState<string | null>(null);
 	const [showRebrandNotice, setShowRebrandNotice] = useState(isRedirectPath);
+	const [latestArticle, setLatestArticle] = useState<NewsArticle | null>(null);
 
 	useEffect(() => {
 		const onPopState = () => setPage(pageFromPath());
@@ -70,6 +71,12 @@ function App() {
 			.catch((err) => setDownloadsError(err.message));
 	}, []);
 
+	useEffect(() => {
+		fetchNews()
+			.then((articles) => setLatestArticle(articles[0] ?? null))
+			.catch((err) => console.warn("[banner] failed to load news:", err));
+	}, []);
+
 	const dismissRebrandNotice = () => {
 		setShowRebrandNotice(false);
 		// Land visitors from /rdir on the normal homepage URL so a refresh
@@ -91,7 +98,11 @@ function App() {
 
 	return (
 		<div className="app-shell">
-			<SiteBanner banner={downloadsData?.banner ?? null} onOpenArticle={openNewsArticle} />
+			<SiteBanner
+				active={downloadsData?.banner.active ?? false}
+				article={latestArticle}
+				onOpenArticle={openNewsArticle}
+			/>
 
 			<Header />
 

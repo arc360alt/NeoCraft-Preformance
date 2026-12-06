@@ -6,7 +6,7 @@
       "versions": [
         {
           "label": "26.3",
-          "url": "https://github.com/arc360alt/OptiArk-New/releases/download/v26.3-patch3/OptiArk-sodium-26.3.mrpack",
+          "url": "https://github.com/arc360alt/OptiArk-New/releases/download/v26.3-patch5/OptiArk-sodium-26.3.mrpack",
           "supported": true,
           "note": null,
           "beta": false
@@ -97,14 +97,20 @@
       "description": "Vulkan-based renderer. Experimental but can boost performance on supported GPUs.",
       "versions": [
         {
+          "label": "26.3",
+          "url": "",
+          "supported": true,
+          "note": "The developers have not released a version of VulkanMod for this version yet, its reccomended to just use Sodium with Vulkan turned on for now."
+        },
+        {
           "label": "26.2",
           "url": "",
           "supported": true,
-          "note": "If you have issues starting the game, add JVM argument: -Dorg.lwjgl.system.stackSize=256"
+          "note": "The developers have not released a version of VulkanMod for this version yet, its reccomended to just use Sodium with Vulkan turned on for now."
         },
         {
           "label": "26.1.2",
-          "url": "https://github.com/arc360alt/OptiArk-New/releases/download/v1.4.0-fixtheversioncycle/NeoCraft-vulkanmod-26.1.2.mrpack",
+          "url": "https://github.com/arc360alt/OptiArk-New/releases/download/v26.3-patch5/OptiArk-vulkanmod-26.1.2.mrpack",
           "supported": true,
           "note": "If you have issues starting the game, add JVM argument: -Dorg.lwjgl.system.stackSize=256"
         },
@@ -164,7 +170,7 @@
       "versions": [
         {
           "label": "26.3",
-          "url": "https://github.com/arc360alt/OptiArk-New/releases/download/v26.3-patch3/OptiArk-nvidium-26.3.mrpack",
+          "url": "https://github.com/arc360alt/OptiArk-New/releases/download/v26.3-patch5/OptiArk-nvidium-26.3.mrpack",
           "supported": true,
           "note": "The Vulkan graphics mode is unsupported on this release with Nvidium enabled."
         },
@@ -325,8 +331,6 @@
     "1.8.9": "https://minecraft.wiki/images/thumb/Java_Edition_1.8.9.png/800px-Java_Edition_1.8.9.png?3d88b"
   },
   "banner": {
-    "message": "New website is live!!",
-    "link": "/news/new-website-again",
     "active": true
   }
 }

@@ -1,20 +1,20 @@
 import Btn from "./Btn";
-import type { DownloadsBanner } from "../types";
+import type { NewsArticle } from "../types";
 
 export default function SiteBanner({
-	banner,
+	active,
+	article,
 	onOpenArticle,
 }: {
-	banner: DownloadsBanner | null;
+	active: boolean;
+	article: NewsArticle | null;
 	onOpenArticle: (articleId: string) => void;
 }) {
-	if (!banner || !banner.active) return null;
-
-	const articleId = banner.link.split("/").filter(Boolean).pop();
+	if (!active || !article) return null;
 
 	return (
-		<Btn className="site-banner" onClick={() => articleId && onOpenArticle(articleId)}>
-			<span className="site-banner-text">{banner.message}</span>
+		<Btn className="site-banner" onClick={() => onOpenArticle(article.id)}>
+			<span className="site-banner-text">{article.title}</span>
 			<span className="site-banner-arrow">&gt;&gt;</span>
 		</Btn>
 	);

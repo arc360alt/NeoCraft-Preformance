@@ -3,6 +3,7 @@ import { fetchNews } from "../api";
 import type { NewsArticle } from "../types";
 import NewsCard from "../components/NewsCard";
 import Btn from "../components/Btn";
+import { tagColor } from "../tagColor";
 import BackButton from "../components/BackButton";
 
 export default function News({
@@ -72,7 +73,7 @@ export default function News({
 					<img className="article-banner" src="/oreui/res/error.png" alt="" />
 					<div className="news-article-content">
 						<div className="news-card-top">
-							<span className="tag-pill" style={{ backgroundColor: active.tagColor }}>
+							<span className="tag-pill" style={{ backgroundColor: tagColor(active.tag, active.tagColor) }}>
 								{active.tag}
 							</span>
 							<span className="news-date">{active.date}</span>
